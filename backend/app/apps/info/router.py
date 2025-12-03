@@ -47,6 +47,10 @@ async def get_database_info() -> DatabaseInfoSchema:
     """Get current database info"""
     return DatabaseInfoSchema(database_url=settings.DATABASE_ASYNC_URL)
 
+@info_router.get("/cicd-test")
+async def cicd() -> dict:
+    """Get current database info"""
+    return {"result": "OK"}
 
 @info_router.get("/heavy-endpoint")
 @cache(expire=30, namespace="params")
